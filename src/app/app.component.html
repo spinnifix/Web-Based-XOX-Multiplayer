@@ -1,0 +1,58 @@
+<div class="nav-tabs">
+  <button [class.active]="currentTab === 'play'" (click)="currentTab = 'play'">🎮 Play Game</button>
+  <button [class.active]="currentTab === 'about'" (click)="currentTab = 'about'">📜 About</button>
+  <button [class.active]="currentTab === 'rules'" (click)="currentTab = 'rules'">📘 Rules</button>
+  <button [class.active]="currentTab === 'support'" (click)="currentTab = 'support'">💬 Support</button>
+</div>
+
+<div *ngIf="currentTab === 'play'" class="tab-content">
+  <div *ngIf="!gameStarted" class="setup-container">
+    <h2>Start Game</h2>
+    <label>Player 1 Name:</label>
+    <input [(ngModel)]="player1" placeholder="Player 1">
+    <label>Shape:</label>
+    <select [(ngModel)]="shape1">
+      <option>X</option>
+      <option>O</option>
+      <option>▲</option>
+      <option>★</option>
+    </select>
+
+    <label>Player 2 Name:</label>
+    <input [(ngModel)]="player2" placeholder="Player 2">
+    <label>Shape:</label>
+    <select [(ngModel)]="shape2">
+      <option>X</option>
+      <option>O</option>
+      <option>▲</option>
+      <option>★</option>
+    </select>
+
+    <button (click)="startGame()">Start Game</button>
+  </div>
+
+  <app-game *ngIf="gameStarted"
+            [player1]="player1"
+            [player2]="player2"
+            [shape1]="shape1"
+            [shape2]="shape2"></app-game>
+</div>
+
+<div *ngIf="currentTab === 'about'" class="tab-content info-tab">
+  <h2>About the Game</h2>
+  <p>This is a colorful and fun version of the classic Noughts and Crosses (Tic Tac Toe) game using Angular 18 Standalone.</p>
+</div>
+
+<div *ngIf="currentTab === 'rules'" class="tab-content info-tab">
+  <h2>Game Rules</h2>
+  <ul>
+    <li>Players take turns placing their shape in an empty cell.</li>
+    <li>The first player to align three shapes in a row (vertically, horizontally, or diagonally) wins.</li>
+    <li>If all cells are filled without a winner, it's a draw.</li>
+  </ul>
+</div>
+
+<div *ngIf="currentTab === 'support'" class="tab-content info-tab">
+  <h2>Support</h2>
+  <p>Having issues? Contact us at <a href="mailto:support@example.com">support&#64;example.com</a>.</p>
+</div>

@@ -1,0 +1,60 @@
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px;
+}
+.nav-tabs button {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+.nav-tabs button.active {
+  background: linear-gradient(to right, #ff512f, #dd2476);
+  transform: scale(1.05);
+}
+.nav-tabs button:hover {
+  transform: scale(1.05);
+}
+.tab-content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f0f8ff;
+  box-shadow: 0 0 10px #aaa;
+}
+.setup-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+input, select {
+  padding: 5px;
+  font-size: 1rem;
+}
+button {
+  background: #4caf50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background: #45a049;
+}
+.info-tab {
+  background: #fdf6e3;
+  color: #333;
+  border-left: 5px solid #f39c12;
+}
+.info-tab h2 {
+  color: #d35400;
+}

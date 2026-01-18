@@ -1,0 +1,18 @@
+<div class="game-container">
+  <div class="status" *ngIf="winner">{{ winner }} wins!</div>
+  <div class="status" *ngIf="draw && !winner">It's a draw!</div>
+
+  <div class="grid">
+    <ng-container *ngFor="let row of board; let rowIndex = index">
+      <div
+        class="cell"
+        *ngFor="let col of row; let colIndex = index"
+        [class.winning-cell]="isWinningCell(rowIndex, colIndex)"
+        (click)="makeMove(rowIndex, colIndex)">
+        {{ board[rowIndex][colIndex] || '-' }}
+      </div>
+    </ng-container>
+  </div>
+
+  <button class="reset-button" (click)="resetGame()">Reset Game</button>
+</div>

@@ -40,3 +40,16 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+
+# Security keys
+backend/firebase-key.json
+firebase-key.json
+secret.js
+
+# Standard ignores
+node_modules/
+backend/node_modules/
+.angular/
+.env

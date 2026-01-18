@@ -1,0 +1,51 @@
+.game-container {
+  text-align: center;
+}
+.status {
+  font-size: 1.5rem;
+  margin: 10px;
+  font-weight: bold;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 5px;
+  justify-content: center;
+  margin: 20px 0;
+}
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border: 2px solid #ccc;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+.cell:hover {
+  background-color: #e0f7fa;
+}
+.winning-cell {
+  background-color: #d1ffc6;
+  border: 2px solid #2ecc71;
+  animation: pulse 0.8s infinite alternate;
+}
+.reset-button {
+  padding: 10px 20px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.reset-button:hover {
+  background-color: #d32f2f;
+}
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
